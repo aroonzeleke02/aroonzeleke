@@ -1,0 +1,97 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results | DEDU Secondary School</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="../index.html" class="logo">DEDU SCHOOL</a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="materials.html">Materials</a>
+            <a href="exam.html">Examinations</a>
+            <a href="results.html">Results</a>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+</header>
+
+<main class="container page-container">
+
+    <section class="page-heading">
+        <h1>My Examination Results</h1>
+        <p>Review your examination scores and academic progress.</p>
+    </section>
+
+    <section class="profile-summary">
+        <p><strong>Student:</strong> <span id="studentName">Loading...</span></p>
+        <p><strong>Student ID:</strong> <span id="studentId">Loading...</span></p>
+        <p><strong>Grade:</strong> <span id="studentGrade">Loading...</span></p>
+        <p><strong>Stream:</strong> <span id="studentStream">-</span></p>
+    </section>
+
+    <div id="resultsMessage" role="status"></div>
+
+    <section class="results-summary">
+        <article class="result-card">
+            <h3>Examinations Completed</h3>
+            <p id="completedExams">0</p>
+        </article>
+
+        <article class="result-card">
+            <h3>Average Score</h3>
+            <p id="averageScore">0%</p>
+        </article>
+
+        <article class="result-card">
+            <h3>Total Marks Earned</h3>
+            <p id="totalMarks">0</p>
+        </article>
+    </section>
+
+    <section class="results-section">
+        <h2>Examination History</h2>
+
+        <div class="table-responsive">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Examination</th>
+                        <th>Subject</th>
+                        <th>Type</th>
+                        <th>Score</th>
+                        <th>Total Marks</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultsTableBody">
+                    <tr>
+                        <td colspan="6">Loading results...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 DEDU Secondary School. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/results.js"></script>
+
+</body>
+</html>

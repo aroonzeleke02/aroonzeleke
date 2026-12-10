@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DEDU</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <h2>DEDU ADMIN</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="admin.html">Admin</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="section">
+        <h1>Administration Dashboard</h1>
+        <p>Manage subjects, materials, examinations and questions.</p>
+        <p id="adminMessage" role="status"></p>
+    </section>
+
+    <!-- ADD SUBJECT -->
+
+    <section class="section card">
+        <h2>Add Subject</h2>
+
+        <form id="subjectForm">
+
+            <label for="subjectName">Subject Name</label>
+            <input id="subjectName" type="text" required>
+
+            <label for="subjectGrade">Grade</label>
+            <select id="subjectGrade" required>
+                <option value="">Choose Grade</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+
+            <div id="subjectStreamGroup" hidden>
+                <label for="subjectStream">Stream</label>
+                <select id="subjectStream">
+                    <option value="Natural">Natural</option>
+                    <option value="Social">Social</option>
+                </select>
+            </div>
+
+            <button type="submit">Save Subject</button>
+        </form>
+    </section>
+
+    <!-- ADD MATERIAL -->
+
+    <section class="section card">
+        <h2>Upload Learning Material</h2>
+
+        <form id="materialForm">
+
+            <label for="materialTitle">Title</label>
+            <input id="materialTitle" type="text" required>
+
+            <label for="materialDescription">Description</label>
+            <textarea id="materialDescription"></textarea>
+
+            <label for="materialGrade">Grade</label>
+            <select id="materialGrade" required>
+                <option value="">Choose Grade</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+
+            <div id="materialStreamGroup" hidden>
+                <label for="materialStream">Stream</label>
+                <select id="materialStream">
+                    <option value="Natural">Natural</option>
+                    <option value="Social">Social</option>
+                </select>
+            </div>
+
+            <label for="materialSubject">Subject</label>
+            <select id="materialSubject" required>
+                <option value="">Choose Subject</option>
+            </select>
+
+            <label for="materialFile">Select PDF or document</label>
+            <input
+                id="materialFile"
+                type="file"
+                accept=".pdf,.ppt,.pptx,.doc,.docx"
+                required
+            >
+
+            <button type="submit">Upload Material</button>
+        </form>
+    </section>
+
+    <!-- CREATE EXAM -->
+
+    <section class="section card">
+        <h2>Create Examination</h2>
+
+        <form id="examForm">
+
+            <label for="examTitle">Exam Title</label>
+            <input id="examTitle" type="text" required>
+
+            <label for="examDescription">Description</label>
+            <textarea id="examDescription"></textarea>
+
+            <label for="examType">Exam Type</label>
+            <select id="examType" required>
+                <option value="quiz">Quiz</option>
+                <option value="midterm">Midterm</option>
+                <option value="final">Final</option>
+            </select>
+
+            <label for="examGrade">Grade</label>
+            <select id="examGrade" required>
+                <option value="">Choose Grade</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+
+            <div id="examStreamGroup" hidden>
+                <label for="examStream">Stream</label>
+                <select id="examStream">
+                    <option value="Natural">Natural</option>
+                    <option value="Social">Social</option>
+                </select>
+            </div>
+
+            <label for="examSubject">Subject</label>
+            <select id="examSubject" required>
+                <option value="">Choose Subject</option>
+            </select>
+
+            <label for="examDuration">Duration (minutes)</label>
+            <input id="examDuration" type="number" min="1" value="30" required>
+
+            <label for="examMarks">Total Marks</label>
+            <input id="examMarks" type="number" min="1" value="10" required>
+
+            <label for="examStatus">Status</label>
+            <select id="examStatus">
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+            </select>
+
+            <button type="submit">Create Examination</button>
+        </form>
+
+        <h3>Existing Examinations</h3>
+        <div id="adminExamList"></div>
+    </section>
+
+    <!-- ADD QUESTIONS -->
+
+    <section class="section card">
+        <h2>Add Examination Questions</h2>
+
+        <p>
+            First create an examination. Then select it below
+            to add its questions and answer options.
+        </p>
+
+        <form id="questionForm">
+
+            <label for="questionExam">Select Examination</label>
+            <select id="questionExam" required>
+                <option value="">Choose Examination</option>
+            </select>
+
+            <label for="questionText">Question</label>
+            <textarea id="questionText" required></textarea>
+
+            <label for="questionMarks">Question Marks</label>
+            <input
+                id="questionMarks"
+                type="number"
+                min="0.01"
+                step="0.01"
+                value="1"
+                required
+            >
+
+            <h3>Answer Options</h3>
+
+            <label for="optionA">Option A</label>
+            <input id="optionA" type="text" required>
+
+            <label for="optionB">Option B</label>
+            <input id="optionB" type="text" required>
+
+            <label for="optionC">Option C</label>
+            <input id="optionC" type="text" required>
+
+            <label for="optionD">Option D</label>
+            <input id="optionD" type="text" required>
+
+            <label for="correctOption">Correct Answer</label>
+            <select id="correctOption" required>
+                <option value="A">Option A</option>
+                <option value="B">Option B</option>
+                <option value="C">Option C</option>
+                <option value="D">Option D</option>
+            </select>
+
+            <button type="submit">Save Question</button>
+        </form>
+
+        <div id="questionMessage" role="status"></div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

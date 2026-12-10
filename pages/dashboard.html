@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | DEDU Secondary School</title>
+
+    <meta name="description"
+          content="DEDU Secondary School online learning and examination training dashboard">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="../index.html" class="logo">
+                DEDU <span>SECONDARY SCHOOL</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="materials.html">Learning Materials</a>
+                <a href="#examinations">Examinations</a>
+                <a href="results.html">My Results</a>
+                <a href="admin.html" id="adminLink" hidden>Admin Panel</a>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="btn btn-danger">
+                Logout
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+    <main class="container section">
+
+        <!-- Welcome section -->
+        <section class="dashboard-welcome">
+
+            <div>
+                <h1>
+                    Welcome,
+                    <span id="welcomeName">Student</span>!
+                </h1>
+
+                <p>
+                    Welcome to DEDU Secondary School Online Learning
+                    and Examination Training System.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Message area -->
+        <div id="dashboardMessage"
+             class="message"
+             role="status"
+             aria-live="polite">
+        </div>
+
+
+        <!-- =========================
+             STUDENT PROFILE
+        ========================== -->
+        <section class="section">
+
+            <h2>My Profile</h2>
+
+            <div class="grid dashboard-profile-grid">
+
+                <div class="card">
+                    <h3>Full Name</h3>
+                    <p id="studentName">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Student ID</h3>
+                    <p id="studentId">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Grade</h3>
+                    <p id="studentGrade">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Stream</h3>
+                    <p id="studentStream">Loading...</p>
+                </div>
+
+                <div class="card">
+                    <h3>Email Address</h3>
+                    <p id="studentEmail">Loading...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             QUICK ACCESS
+        ========================== -->
+        <section class="section">
+
+            <h2>Quick Access</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Learning Materials</h3>
+
+                    <p>
+                        Access PDF notes, textbooks, teacher guides,
+                        and other learning resources.
+                    </p>
+
+                    <a href="materials.html" class="btn btn-primary">
+                        View Materials
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <h3>Examinations</h3>
+
+                    <p>
+                        Practice your knowledge through quizzes,
+                        midterm examinations, and final examinations.
+                    </p>
+
+                    <a href="#examinations" class="btn btn-primary">
+                        View Examinations
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <h3>My Results</h3>
+
+                    <p>
+                        View your completed examinations,
+                        scores, and performance.
+                    </p>
+
+                    <a href="results.html" class="btn btn-primary">
+                        View Results
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SUBJECTS
+        ========================== -->
+        <section class="section">
+
+            <h2>My Subjects</h2>
+
+            <p>
+                Subjects available for your grade and stream.
+            </p>
+
+            <div id="subjectsContainer" class="grid">
+
+                <div class="card">
+                    <p>Loading your subjects...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             AVAILABLE EXAMINATIONS
+        ========================== -->
+        <section class="section" id="examinations">
+
+            <h2>Available Examinations</h2>
+
+            <p>
+                Select an examination to begin.
+                Only examinations published for your grade and stream
+                should appear here.
+            </p>
+
+            <div id="examinationsContainer" class="grid">
+
+                <div class="card">
+                    <p>Loading examinations...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             STUDY REMINDER
+        ========================== -->
+        <section class="section">
+
+            <div class="card">
+                <h2>Keep Learning!</h2>
+
+                <p>
+                    Success comes through consistent learning,
+                    practice, and preparation. Study every day
+                    and do your best.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                DEDU Secondary School.
+                All rights reserved.
+            </p>
+
+            <p>
+                Online Learning & Examination Training System
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Project configuration -->
+    <script src="../js/config.js"></script>
+
+    <!-- Supabase connection -->
+    <script src="../js/supabase.js"></script>
+
+    <!-- Dashboard functionality -->
+    <script src="../js/dashboard.js"></script>
+
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

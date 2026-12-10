@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Online examination system of DEDU Secondary School">
+
+    <title>Examination | DEDU Secondary School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <h2>DEDU EXAMINATION</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="results.html">My Results</a>
+
+                <button id="logoutBtn" type="button">
+                    Logout
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN EXAMINATION CONTENT -->
+    <main class="container">
+
+        <!-- EXAM INFORMATION -->
+        <section class="section card">
+
+            <h1 id="examTitle">
+                Loading examination...
+            </h1>
+
+            <p id="examDescription"></p>
+
+            <div class="exam-information">
+
+                <p>
+                    Duration:
+                    <strong id="examDuration">--</strong>
+                    minutes
+                </p>
+
+                <p>
+                    Total Marks:
+                    <strong id="examTotalMarks">--</strong>
+                </p>
+
+            </div>
+
+            <!-- STATUS MESSAGE -->
+            <p id="examMessage" role="status" aria-live="polite">
+                Preparing your examination...
+            </p>
+
+            <!-- EXAM TIMER -->
+            <div id="timer" aria-live="polite">
+                --:--
+            </div>
+
+        </section>
+
+
+        <!-- QUESTIONS FORM -->
+        <form id="examForm">
+
+            <section
+                id="questionsContainer"
+                class="section"
+                aria-label="Examination questions">
+            </section>
+
+            <!-- SUBMIT BUTTON -->
+            <button
+                id="submitExamBtn"
+                type="submit"
+                disabled>
+
+                Submit Examination
+
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- SUPABASE CONNECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- APPLICATION CONFIGURATION -->
+    <script src="../js/config.js"></script>
+
+    <!-- SUPABASE INITIALIZATION -->
+    <script src="../js/supabase.js"></script>
+
+    <!-- EXAMINATION LOGIC -->
+    <script src="../js/exam.js"></script>
+
+</body>
+</html>

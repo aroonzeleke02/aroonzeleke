@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Student login portal for DEDU Secondary School">
+
+    <title>Student Login | DEDU Secondary School</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- SCHOOL BRAND -->
+        <div class="auth-brand">
+
+            <h1>DEDU SECONDARY SCHOOL</h1>
+
+            <p>Online Learning & Examination Training System</p>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+        <section class="auth-card">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="auth-subtitle">
+                Login to continue your learning journey.
+            </p>
+
+
+            <!-- MESSAGE -->
+            <div
+                id="form-message"
+                class="form-message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+
+            <form id="login-form">
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="btn btn-primary auth-submit"
+                    id="login-button">
+
+                    Login to Your Account
+
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER -->
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a href="register.html">Register here</a>
+
+                <br><br>
+
+                <a href="../index.html">← Back to Home</a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         SUPABASE AND JAVASCRIPT
+    ================================== -->
+
+    <!-- 1. Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 2. Application Configuration -->
+    <script src="../js/config.js"></script>
+
+    <!-- 3. Supabase Connection -->
+    <script src="../js/supabase.js"></script>
+
+    <!-- 4. Authentication -->
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

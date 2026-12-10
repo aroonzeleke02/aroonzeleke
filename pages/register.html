@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | DEDU Secondary School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">
+                DEDU SCHOOL
+            </a>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- REGISTRATION SECTION -->
+    <main class="container page-container">
+
+        <section class="auth-container">
+
+            <div class="auth-header">
+                <h1>Create Student Account</h1>
+
+                <p>
+                    Join DEDU Secondary School's online learning
+                    and examination training system.
+                </p>
+            </div>
+
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="grade">Select Grade</label>
+
+                    <select
+                        id="grade"
+                        name="grade"
+                        required
+                    >
+                        <option value="">Choose your grade</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+                    </select>
+                </div>
+
+
+                <!-- STREAM SELECTION -->
+                <div
+                    class="form-group"
+                    id="streamGroup"
+                    hidden
+                >
+                    <label for="stream">Select Your Stream</label>
+
+                    <select
+                        id="stream"
+                        name="stream"
+                    >
+                        <option value="">Choose your stream</option>
+                        <option value="Natural">Natural Science</option>
+                        <option value="Social">Social Science</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div
+                    id="registerMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+                <p>
+                    Already have an account?
+                    <a href="login.html">Login here</a>
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 DEDU Secondary School.
+            All rights reserved.
+        </p>
+    </footer>
+
+
+    <!-- SUPABASE CONNECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/config.js"></script>
+
+    <script src="../js/supabase.js"></script>
+
+
+    <!-- REGISTRATION JAVASCRIPT -->
+    <script src="../js/register.js"></script>
+
+</body>
+</html>
