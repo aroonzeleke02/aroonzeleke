@@ -13,6 +13,7 @@ const get = (id) => document.getElementById(id);
 
 function showMessage(message, isError = false) {
     const element = get("dashboardMessage");
+
     if (!element) return;
 
     element.textContent = message;
@@ -20,16 +21,47 @@ function showMessage(message, isError = false) {
 }
 
 // ============================================
-// PROFILE VALIDATION
+// NORMALIZE STREAM
+// ============================================
+
+function normalizeStream(stream) {
+    return String(stream || "").trim().toLowerCase();
+}
+
+// ============================================
+// CHECK SUBJECT / EXAM STREAM
+// ============================================
+
+function matchesStudentStream(itemStream, profile) {
+    const item = normalizeStream(itemStream);
+    const student = normalizeStream(profile.stream);
+
+    // Grades 9–10: General
+    if (Number(profile.grade) <= 10) {
+        return item === "" || item === "general";
+    }
+
+    // Grades 11–12:
+    // Common subjects may have NULL, common, or both.
+    return (
+        item === "" ||
+        item === "common" ||
+        item === "both" ||
+        item === student
+    );
+}
+
+// ============================================
+// VALIDATE PROFILE
 // ============================================
 
 function isValidStudentProfile(profile) {
-    return (
+    return Boolean(
         profile &&
-        profile.role === "student" &&
         profile.id &&
         profile.full_name &&
-        profile.grade
+        profile.grade &&
+        profile.role === "student"
     );
 }
 
@@ -42,26 +74,44 @@ async function loadProfile(user) {
         .from("profiles")
         .select("id, student_id, full_name, grade, stream, role")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
 
-    if (error || !profile) {
-        showMessage("Could not load your student profile.", true);
+    if (error) {
+        console.error("PROFILE LOADING ERROR:", error);
+
+        showMessage(
+            `Profile error: ${error.message} (Code: ${error.code || "unknown"})`,
+            true
+        );
+
         return null;
     }
 
-    if (profile.role === "admin") {
-        const adminLink = get("adminLink");
-        if (adminLink) adminLink.hidden = false;
+    if (!profile) {
+        console.error("No profile found for user:", user.id);
 
+        showMessage(
+            "Your account has no student profile. Please contact the school administrator.",
+            true
+        );
+
+        return null;
+    }
+
+    // Redirect administrators
+    if (profile.role === "admin") {
         window.location.href = "admin.html";
         return null;
     }
 
     if (!isValidStudentProfile(profile)) {
+        console.error("Invalid student profile:", profile);
+
         showMessage(
-            "Your account does not have a valid student profile. Please contact the school administrator.",
+            "Your student profile is incomplete or invalid. Contact the administrator.",
             true
         );
+
         return null;
     }
 
@@ -74,8 +124,17 @@ async function loadProfile(user) {
     setText("studentName", profile.full_name);
     setText("studentId", profile.student_id || "Not assigned");
     setText("studentGrade", `Grade ${profile.grade}`);
-    setText("studentStream", profile.stream || "General");
+
+    setText(
+        "studentStream",
+        Number(profile.grade) <= 10
+            ? "General"
+            : profile.stream
+    );
+
     setText("studentEmail", user.email || "");
+
+    console.log("STUDENT PROFILE LOADED:", profile);
 
     return profile;
 }
@@ -86,6 +145,7 @@ async function loadProfile(user) {
 
 async function loadSubjects(profile) {
     const container = get("subjectsContainer");
+
     if (!container) return;
 
     container.textContent = "Loading subjects...";
@@ -97,18 +157,26 @@ async function loadSubjects(profile) {
         .order("name");
 
     if (error) {
+        console.error("SUBJECT LOADING ERROR:", error);
+
         container.textContent = "Could not load subjects.";
-        showMessage("Subject loading failed: " + error.message, true);
+
+        showMessage(
+            `Subject error: ${error.message}`,
+            true
+        );
+
         return;
     }
 
     const filteredSubjects = (subjects || []).filter(subject =>
-        subject.stream === profile.stream
+        matchesStudentStream(subject.stream, profile)
     );
 
-    if (!filteredSubjects.length) {
+    if (filteredSubjects.length === 0) {
         container.textContent =
             "No subjects have been added for your grade and stream yet.";
+
         return;
     }
 
@@ -122,18 +190,23 @@ async function loadSubjects(profile) {
         heading.textContent = subject.name;
 
         const details = document.createElement("p");
+
         details.textContent =
             `Grade ${subject.grade} | ${subject.stream || "General"}`;
 
         const materialLink = document.createElement("a");
+
         materialLink.href =
             `materials.html?subject=${encodeURIComponent(subject.id)}`;
+
         materialLink.textContent = "Study Materials";
         materialLink.className = "btn btn-primary";
 
         const examLink = document.createElement("a");
+
         examLink.href =
             `exam.html?subject=${encodeURIComponent(subject.id)}`;
+
         examLink.textContent = "View Examinations";
         examLink.className = "btn";
 
@@ -147,6 +220,8 @@ async function loadSubjects(profile) {
 
         container.appendChild(card);
     });
+
+    console.log("SUBJECTS LOADED:", filteredSubjects.length);
 }
 
 // ============================================
@@ -155,6 +230,7 @@ async function loadSubjects(profile) {
 
 async function loadExaminations(profile) {
     const container = get("examinationsContainer");
+
     if (!container) return;
 
     container.textContent = "Loading examinations...";
@@ -180,18 +256,26 @@ async function loadExaminations(profile) {
         .order("created_at", { ascending: false });
 
     if (error) {
+        console.error("EXAM LOADING ERROR:", error);
+
         container.textContent = "Could not load examinations.";
-        showMessage("Examination loading failed: " + error.message, true);
+
+        showMessage(
+            `Examination error: ${error.message}`,
+            true
+        );
+
         return;
     }
 
     const filteredExams = (exams || []).filter(exam =>
-        exam.stream === profile.stream
+        matchesStudentStream(exam.stream, profile)
     );
 
-    if (!filteredExams.length) {
+    if (filteredExams.length === 0) {
         container.textContent =
             "There are no published examinations available yet.";
+
         return;
     }
 
@@ -205,22 +289,31 @@ async function loadExaminations(profile) {
         title.textContent = exam.title;
 
         const subject = document.createElement("p");
+
         subject.textContent =
             "Subject: " + (exam.subjects?.name || "General");
 
         const type = document.createElement("p");
+
         type.textContent =
-            "Examination type: " + String(exam.exam_type || "Exam").toUpperCase();
+            "Examination type: " +
+            String(exam.exam_type || "Exam").toUpperCase();
 
         const duration = document.createElement("p");
+
         duration.textContent =
             "Duration: " + exam.duration_minutes + " minutes";
 
         const marks = document.createElement("p");
-        marks.textContent = "Total marks: " + exam.total_marks;
+
+        marks.textContent =
+            "Total marks: " + exam.total_marks;
 
         const startLink = document.createElement("a");
-        startLink.href = `exam.html?id=${encodeURIComponent(exam.id)}`;
+
+        startLink.href =
+            `exam.html?id=${encodeURIComponent(exam.id)}`;
+
         startLink.textContent = "Open Examination";
         startLink.className = "btn btn-primary";
 
@@ -235,6 +328,8 @@ async function loadExaminations(profile) {
 
         container.appendChild(card);
     });
+
+    console.log("EXAMINATIONS LOADED:", filteredExams.length);
 }
 
 // ============================================
@@ -245,13 +340,18 @@ async function logout() {
     if (!db) return;
 
     const button = get("logoutBtn");
+
     if (button) button.disabled = true;
 
     const { error } = await db.auth.signOut();
 
     if (error) {
+        console.error("LOGOUT ERROR:", error);
+
         showMessage(error.message, true);
+
         if (button) button.disabled = false;
+
         return;
     }
 
@@ -271,7 +371,13 @@ async function initializeDashboard() {
     try {
         const { data, error } = await db.auth.getUser();
 
-        if (error || !data.user) {
+        if (error) {
+            console.error("AUTHENTICATION ERROR:", error);
+            showMessage("Authentication error: " + error.message, true);
+            return;
+        }
+
+        if (!data.user) {
             window.location.href = "login.html";
             return;
         }
@@ -294,9 +400,10 @@ async function initializeDashboard() {
         }
 
     } catch (error) {
-        console.error("Dashboard error:", error);
+        console.error("DASHBOARD ERROR:", error);
+
         showMessage(
-            "An unexpected error occurred while loading your dashboard.",
+            "Unexpected dashboard error: " + error.message,
             true
         );
     }
